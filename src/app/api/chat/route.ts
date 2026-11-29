@@ -1,6 +1,7 @@
 import { streamText, createUIMessageStreamResponse, toUIMessageStream, type ModelMessage } from "ai";
 import { createOpenAI } from "@ai-sdk/openai";
 import { MARKBOT_SYSTEM_PROMPT } from "@/lib/system-prompt";
+import { rateLimit, clientIp, rateLimitedResponse } from "@/lib/rate-limit";
 
 type IncomingMessage = {
   role?: string;
@@ -20,6 +21,13 @@ const NO_KEY_MODEL = "openai";
 
 export async function POST(req: Request) {
   try {
+    // Rate limit: 10 requests/min per IP. The chat endpoint is free and
+    // unauthenticated, so without this anyone can hammer it and burn the
+    // owner's OpenRouter quota (or the free fallback). Checked before any
+    // model work runs.
+    const limited = rateLimit(`chat:${clientIp(req)}`, 10);
+    if (!limited.ok) return rateLimitedResponse(limited);
+
     const { messages: msgs, apiKey: rawKey } = (await req.json()) as {
       messages?: IncomingMessage[];
       apiKey?: unknown;
@@ -38,11 +46,18 @@ export async function POST(req: Request) {
         })
       : createOpenAI({ baseURL: NO_KEY_BASE_URL, apiKey: "pollinations-free" });
 
-    const modelMessages: ModelMessage[] = (msgs ?? []).map((m) => ({
-      role: m.role === "assistant" ? "assistant" : "user",
-      content:
-        m.parts?.find((p) => p.type === "text")?.text ?? m.content ?? "",
-    }));
+    // Caps + role forcing: at most the last 20 turns, at most 4000 chars
+    // each — and every client-supplied turn is forced to role "user". A
+    // caller must not be able to inject fake "assistant" history to steer
+    // the model or break the system prompt's instruction hierarchy.
+    const modelMessages: ModelMessage[] = (msgs ?? [])
+      .slice(-20)
+      .map((m) => ({
+        role: "user" as const,
+        content: (
+          m.parts?.find((p) => p.type === "text")?.text ?? m.content ?? ""
+        ).slice(0, 4000),
+      }));
 
     const result = streamText({
       model: provider.chat(keyed ? FREE_MODEL : NO_KEY_MODEL),
