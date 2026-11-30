@@ -62,6 +62,12 @@ The app deploys cleanly to Vercel as a standard Next.js project:
 2. Optionally add `OPENAI_API_KEY` under Settings → Environment Variables.
 3. Deploy. The Android APK in `public/` is served at `/MarkBot.apk` and linked from `/download`.
 
+It also runs on Cloudflare Workers via vinext (the Vercel build is untouched):
+
+1. `npm run build:vinext` — builds the Worker bundle (routes `/`, `/chat`, `/download`, `/privacy`, `/api/chat`).
+2. `npm run deploy:vinext` — deploys the Worker (named `markbot`, see `cloudflare.config.ts`).
+3. Optionally set `OPENAI_API_KEY` in the Worker environment — the chat route reads it the same way as on Vercel.
+
 ## Privacy
 
 MarkBot is built to collect as little as possible:
