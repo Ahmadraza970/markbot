@@ -1,6 +1,6 @@
 # MarkBot
 
-**A friendly AI chatbot with streaming Markdown and code — built by [Ahmad Raza](https://ahmadrazaa.me) of Ahmad Digital Studio.**
+**A friendly AI chatbot with streaming Markdown and code — built by [Ahmad Raza](https://ahmadrazaa.me) of [Creatyve Digital — Website & SEO](https://creatyve.tech).**
 
 [**Live Demo →**](https://markbot-ahmad.vercel.app) · [**Download the Android App →**](https://markbot-ahmad.vercel.app/download) · License: MIT
 
@@ -82,8 +82,8 @@ Full policy: [markbot-ahmad.vercel.app/privacy](https://markbot-ahmad.vercel.app
 ## Credits
 
 Designed and built by **Ahmad Raza** — freelance web developer & designer,
-**Ahmad Digital Studio**, Bihar, India.
-Portfolio: ahmadrazaa.me · YouTube: [@buildbyahmad](https://www.youtube.com/@buildbyahmad)
+**[Creatyve Digital — Website & SEO](https://creatyve.tech)**, Bihar, India.
+Portfolio: ahmadrazaa.me · Agency: creatyve.tech · YouTube: [@buildbyahmad](https://www.youtube.com/@buildbyahmad)
 
 ## License
 
