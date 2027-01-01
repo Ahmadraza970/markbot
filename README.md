@@ -11,7 +11,7 @@
 ## Try it
 
 - **Web:** the [live site](https://markbot-ahmad.vercel.app) opens a landing page with both options — or jump straight to the [web chat](https://markbot-ahmad.vercel.app/chat). No sign-up, no key needed.
-- **Android:** get the app from the [download page](https://markbot-ahmad.vercel.app/download), or install the [APK directly](https://markbot-ahmad.vercel.app/MarkBot.apk) (41 KB, Android 7.0+). The app opens straight into the chat — no landing page, no download buttons inside; app means app.
+- **Android:** get the app from the [download page](https://markbot-ahmad.vercel.app/download), or install the [APK directly](https://github.com/Ahmadraza970/markbot/raw/main/public/MarkBot.apk) (41 KB, Android 7.0+). The app opens straight into the chat — no landing page, no download buttons inside; app means app.
 
 ## Features
 
